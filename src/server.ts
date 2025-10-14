@@ -8,7 +8,7 @@ import {
     serializerCompiler,
     validatorCompiler,
 } from "fastify-type-provider-zod";
-import { DATA_TAG, WORKERS_TAG, CONTROLLERS_TAG } from "./constants/swagger";
+import { DATA_TAG, CONTROLLERS_TAG, WORKERS_TAG } from ".swagger/constants/constants";
 import ENV from "./env";
 import errorHandler from "./middlewares/errorHandler";
 import dataRouter from "./routes/data.routes";
