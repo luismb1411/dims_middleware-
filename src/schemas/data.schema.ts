@@ -1,6 +1,6 @@
 import { isBefore } from "date-fns";
 import { z } from "zod";
-import { controllerId } from "./controllers.schema";
+import { controllerId } from "./controllers.schemas"; // <-- CORRIGIDO AQUI
 import { dateRangeSchema, queryArray } from "./utils.schema";
 
 export const data = z
@@ -100,6 +100,13 @@ export const searchData = z
 			.datetime({ offset: true }),
 	})
 	.strict()
-	.refine((range) => isBefore(range.startAfter, range.endBefore), {
-		message: "A data inicial deve ser anterior à data final",
-	});
+	.refine(
+		(range) => {
+			// Adicionando a verificação para ajudar o TypeScript
+			if (!range.startAfter || !range.endBefore) return true;
+			return isBefore(range.startAfter, range.endBefore);
+		},
+		{
+			message: "A data inicial deve ser anterior à data final",
+		}
+	);

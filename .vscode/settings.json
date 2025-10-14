@@ -7,11 +7,13 @@
         "criar",
         "deletar",
         "encontrado",
+        "envalid",
         "Erro",
         "existe",
         "influxdata",
         "macaddr",
         "organização",
-        "pelo"
+        "pelo",
+        "postgres"
     ]
 }

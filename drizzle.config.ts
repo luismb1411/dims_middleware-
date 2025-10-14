@@ -5,6 +5,8 @@ export default defineConfig({
 	schema: "./src/db/schema.ts",
 	out: "./src/db/migrations",
 	dialect: "postgresql",
-	dbCredentials: { url: ENV.POSTGRES_URL },
+	dbCredentials: { 
+        url: `postgres://${ENV.POSTGRES_USER}:${ENV.POSTGRES_PASSWORD}@${ENV.POSTGRES_HOST}:${ENV.POSTGRES_PORT}/${ENV.POSTGRES_SCHEMA}`
+    },
 	verbose: true,
 });

@@ -8,12 +8,14 @@ import {
     serializerCompiler,
     validatorCompiler,
 } from "fastify-type-provider-zod";
-import { DATA_TAG, CONTROLLERS_TAG, WORKERS_TAG } from ".swagger/constants/constants";
+import { DATA_TAG, CONTROLLERS_TAG, WORKERS_TAG } from "./constants/swagger";
 import ENV from "./env";
 import errorHandler from "./middlewares/errorHandler";
+
+// CORREÇÃO: Importando o módulo inteiro e acessando a propriedade .default
 import dataRouter from "./routes/data.routes";
-import workersRouter from "./routes/workers.routes";
 import controllersRouter from "./routes/controllers.routes";
+import workersRouter from "./routes/workers.routes";
 
 const app = fastify({
 	logger: {

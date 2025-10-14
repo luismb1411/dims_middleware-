@@ -14,8 +14,9 @@ import {
     controllerIdParam,
     searchControllerParams,
     updateController,
-} from "../schemas/controllers.schema";
+} from "../schemas/controllers.schemas";
 import { paginatedResponseSchema } from "../schemas/utils.schema";
+// Removed invalid export statement
 
 const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) => {
 	fastify.post(
@@ -90,23 +91,20 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 	fastify.get(
 		"/search",
 		{
-			schema: {
-				tags: [CONTROLLERS_TAG],
-				summary: "Procurar controllers",
-				querystring: searchControllerParams,
-				response: {
-					200: z
-						.object({ items: z.array(controller) })
-						.extend(paginatedResponseSchema.shape)
-						.describe("Lista de controllers encontrados"),
-					400: zodErrorSchema,
-					500: postgresErrorSchema,
-					501: defaultErrorSchema,
+				schema: {
+					tags: [CONTROLLERS_TAG],
+					summary: "Procurar controllers",
+					querystring: searchControllerParams,
+					response: {
+						200: paginatedResponseSchema,
+						400: zodErrorSchema,
+						500: postgresErrorSchema,
+						501: defaultErrorSchema,
+					},
 				},
 			},
-		},
-		ControllersController.searchControllers
-	);
-};
-
-export default controllersRouter;
+				ControllersController.searchControllers
+			);
+				} 
+		
+		export = controllersRouter;
