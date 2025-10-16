@@ -80,7 +80,7 @@ app.register(workersRouter, { prefix: "/workers" });
 
 app.setErrorHandler(errorHandler);
 
-app.listen({ port: ENV.PORT }, (err, address) => {
+app.listen({ port: ENV.PORT, host: '0.0.0.0' }, (err, address) => {
 	if (err) {
 		app.log.error(err);
 		process.exit(1);
