@@ -16,6 +16,7 @@ services:
     api:
         container_name: dims-api
         build:
+            context: .
             dockerfile: Dockerfile.api
             target: production
         ports:
