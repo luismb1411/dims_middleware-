@@ -1,8 +1,8 @@
 import dotenv from "dotenv-safe";
-import { cleanEnv, port, str } from "envalid";
+import { cleanEnv, port, str, bool } from "envalid";
 dotenv.config();
 
-const ENV = cleanEnv(process.env, {
+const env = cleanEnv(process.env, {
 	NODE_ENV: str({ choices: ["development", "production", "staging"], default: "development" }),
 	PORT: port({ desc: "Porta utilizada pelo servidor", example: "8080" }),
 	ALLOWED_ORIGINS: str({ desc: "URLs autorizadas para CORS separadas por virgula", example: "https://example.com" }),
@@ -15,5 +15,10 @@ const ENV = cleanEnv(process.env, {
 	INFLUXDB_PORT: port({ desc: "Porta do InfluxDB", example: "8086" }),
     INFLUXDB_TOKEN: str({ desc: "Token de autenticação do InfluxDB", example: "my-token" }),
 });
+
+const ENV = {
+	...env,
+	isProd: env.NODE_ENV === "production"
+}
 
 export default ENV;

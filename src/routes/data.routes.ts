@@ -5,7 +5,7 @@ import { DATA_TAG } from "../constants/swagger";
 import DataController from "../controllers/data.controller";
 import { data, deleteData, newData, searchData } from "../schemas/data.schema";
 import {
-    defaultErrorSchema,
+    defaultErrorSchema, 
     postgresErrorSchema,
     zodErrorSchema,
 } from "../schemas/errors.schema";
@@ -21,7 +21,7 @@ const dataRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) => {
 				response: {
 					200: data,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema, 
 					501: defaultErrorSchema,
 				},
 			},
@@ -35,12 +35,12 @@ const dataRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) => {
 				tags: [DATA_TAG],
 				summary: "Deletar dados de sensores",
 				description:
-					"Deletar dados de sensores. Para deletar dados, é necessário informar o nome do sensor ou a tag do sensor para identificar os dados a serem excluídos. Além disso, é necessário informar o intervalo de datas para deletar os dados.",
+					"Deletar dados de sensores...",
 				body: deleteData,
 				response: {
 					200: z.object({}).describe("Dados excluídos com sucesso"),
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema, 
 					501: defaultErrorSchema,
 				},
 			},
@@ -57,7 +57,7 @@ const dataRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) => {
 				response: {
 					200: z.array(data).describe("Lista de dados encontrados"),
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},

@@ -28,7 +28,7 @@ const workersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) =>
 				response: {
 					200: worker,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -45,7 +45,7 @@ const workersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) =>
 				response: {
 					200: worker,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -63,7 +63,7 @@ const workersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) =>
 				response: {
 					200: worker,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -80,7 +80,7 @@ const workersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) =>
 				response: {
 					200: z.object({}).describe("Worker deletado com sucesso"),
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -100,7 +100,7 @@ const workersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance) =>
 						.extend(paginatedResponseSchema.shape)
 						.describe("Lista de workers"),
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},

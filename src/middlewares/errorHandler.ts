@@ -33,18 +33,18 @@ export default function errorHandler(
 	}
 
 	if (err instanceof PostgresError) {
-		return reply.code(501).send({
-			error: "DB_ERROR",
-			message: err.message,
-			statusCode: 500,
-			path: req.url,
-			details: {
-				pgCode: err.code,
-				constraint: err.constraint_name,
-				table: err.table_name,
-			},
-		});
-	}
+    return reply.code(500).send({ 
+        error: "DB_ERROR",
+        message: err.message,
+        statusCode: 500,
+        path: req.url,
+        details: {
+            pgCode: err.code,
+            constraint: err.constraint_name,
+            table: err.table_name,
+        },
+    });
+}
 
 	if (createHttpError.isHttpError(err)) {
 		// Split the name with _ before capital letters and capitalize

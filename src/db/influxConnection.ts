@@ -7,7 +7,7 @@ import {
 } from "@influxdata/influxdb-client-apis";
 import ENV from "../env";
 
-const INFLUXDB_URL = `http${ENV.isProd ? "s" : ""}://${ENV.INFLUXDB_HOST}:${ENV.INFLUXDB_PORT}`;
+const INFLUXDB_URL = `http://${ENV.INFLUXDB_HOST}:${ENV.INFLUXDB_PORT}`;
 const influx = new InfluxDB({ url: INFLUXDB_URL, token: ENV.INFLUXDB_TOKEN });
 
 export const writeClient = (org: string, bucket: string) => {

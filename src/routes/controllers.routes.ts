@@ -29,7 +29,7 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 				response: {
 					201: controller,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -46,7 +46,7 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 				response: {
 					200: controller,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -64,7 +64,7 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 				response: {
 					200: controller,
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -81,7 +81,7 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 				response: {
 					200: z.object({}).describe("Controller deletado com sucesso"),
 					400: zodErrorSchema,
-					500: postgresErrorSchema,
+					500: defaultErrorSchema,
 					501: defaultErrorSchema,
 				},
 			},
@@ -98,7 +98,7 @@ const controllersRouter: FastifyPluginAsyncZod = async (fastify: FastifyInstance
 					response: {
 						200: paginatedResponseSchema,
 						400: zodErrorSchema,
-						500: postgresErrorSchema,
+						500: defaultErrorSchema,
 						501: defaultErrorSchema,
 					},
 				},
